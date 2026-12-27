@@ -1,0 +1,1601 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.30in,vmargin=1.08in,headheight=16pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Finite agreement of spectra of flat tori},
+ pdfauthor={bigjokker},pdfsubject={Sharp spectral cutoffs and the number of completions},
+ pdfkeywords={flat tori, inverse spectral geometry, quadratic forms, successive minima, finite spectra},
+ pdflang={en-US},pdfdisplaydoctitle=true}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{#1}}}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ Finite agreement of spectra\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.43}
+\setlength{\parskip}{.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\newcommand{\pg}{\clearpage}
+\newcommand{\op}[1]{\smallskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\opq}[1]{\smallskip\noindent{\color{accent}\bfseries #1}\enspace}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\titleblock}[1]{\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}#1\par}
+\vspace{9pt}
+{\large bigjokker\par}
+\vspace{4pt}
+{\small Version 1.0.0 \enspace$\cdot$\enspace 26 December 2026\par}
+\end{center}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sg}{\sigma}
+\newcommand{\rv}[1]{R_{#1}}
+\begin{document}
+\titleblock{Finite agreement of spectra of flat tori}
+\noindent
+Two different questions arise when we hear only the low notes
+of a flat torus. How high must we listen before we can identify
+its shape? How many different answers can fit an initial list
+which admits only finitely many?
+
+\op{A cutoff in spectral units}
+Use squared lengths in the frequency lattice, so that the
+corresponding Laplace eigenvalues are $4\pi^2$ times as large.
+Let $Y$ be the first squared length by which the lattice vectors
+span the whole space. Suppose the upper triangle of a Gram matrix
+is linearly independent over $\Q$. In dimension $n\ge4$ the
+least universal factor $c$ for which the spectrum through $cY$
+determines the torus is
+\[
+\begin{array}{ll}
+ \max\{3,n/4\} & \text{with volume unknown},\\
+ \max\{3,(n-1)/4\} & \text{with volume given}.
+\end{array}
+\]
+Rivals may be arbitrary real flat tori of the same dimension.
+An axis, two axes and three axes give the first part of the
+proof. The second part explains why one dimension drops out of
+the large-$n$ formula when the volumes agree.
+In dimension three the factors are $3$ and $8/3$.
+
+\op{Many answers to a finite list}
+Put $d=n(n+1)/2$. We construct open sets of $d$ measurements,
+counting opposite vectors once, with at least
+\[
+ \exp\bigl(\tfrac32 n^2\log n-O(n^2)\bigr)
+\]
+different completions. The same holds with $d-1$ measurements
+and prescribed volume. The entire answer set is finite and
+its members have different complete spectra. The next entry alone can have factorially many values.
+We give a general upper bound with leading constant $9/4$.
+
+\op{Checks}
+Section~\ref{example} gives eighteen positive eigenvalues shared
+by exactly $5{,}760$ flat four-tori of volume one. Their nineteenth
+eigenvalues are all different. Two integer calculations check
+this example. The asymptotic results that use a covering
+bound are listed in Section~\ref{scope}.
+\pg
+\section{What is measured}\label{setup}
+
+A flat torus $\R^n/L$ has frequency lattice $\Lambda=L^*$.
+For every $v\in\Lambda$ the Fourier mode of frequency $v$ has
+eigenvalue $4\pi^2|v|^2$. We omit zero and divide by $4\pi^2$.
+One \emph{entry} here counts $v$ and $-v$ together. Thus the
+first $m$ entries are known from the first $2m-1$ positive
+eigenvalues with multiplicities. We retain multiples and
+count different sign pairs at one level separately. Agreement
+\emph{through} $B$ means equality of the lists of all entries
+$\le B$, with their full counts.
+
+In a lattice basis write $G[v]=v^tGv$ for the squared length
+of the vector with coordinates $v$. Two flat tori are isometric exactly when their frequency
+lattices are congruent. We classify $G$ up to
+integral unimodular congruence. Volume is $(\det G)^{-1/2}$. Write
+$h$ for the least positive squared length and $Y$ for the
+square of the last successive minimum, as on the first page.
+
+\op{Independence}
+Say that $G$ has \emph{independent entries} if its $d$ upper
+triangular entries are linearly independent over $\Q$. This
+condition is unchanged by any invertible rational change of
+coordinates, and holds outside a countable union of hyperplanes.
+It implies simplicity of the list of sign pairs, since
+$G[v]=G[w]$ forces $vv^t=ww^t$. The competing form need not
+satisfy this hypothesis in advance.
+
+\begin{thm}\label{cut}
+Let $n\ge3$ and let $G$ have independent entries.
+The list through $\max\{3,n/4\}Y$ determines the torus among
+flat tori of dimension $n$.
+With volume supplied, $\max\{3,(n-1)/4\}Y$ suffices.
+The first factor is sharp for every such $n$ and the second
+is sharp for $n\ge4$.
+\end{thm}
+
+The cutoff belongs to the target. Neither a choice of measured
+vectors nor a correspondence of vectors in the two lattices is
+supplied. For a version using only the number of observations
+see Section~\ref{length}. In dimension two the respective
+factors are $2$ and $1$ (Section~\ref{small}).
+\pg
+\section{What the short measurements determine}\label{short}
+
+Choose $v_i$ in order, shortest outside the real span of its
+predecessors. They are independent, but might generate a proper
+sublattice. Write $a_i=G[v_i]$, so $a_n=Y$. For $i<j$,
+\[
+ |2G(v_i,v_j)|\le a_i,\qquad G[v_i\pm v_j]\le 3Y .
+\]
+Indeed each of $v_j\pm v_i$ was available when $v_j$ was chosen.
+
+\begin{lemma}\label{saturated}
+Every pair $v_i,v_j$ generates the full lattice in its plane.
+\end{lemma}
+\begin{proof}
+Each $v_i$ is primitive by minimality. If a lattice vector in
+the plane has a fractional coefficient on $v_j$, $i<j$, round
+each coefficient independently up or down with the probabilities
+that preserve its mean. Subtract the rounded vector. The
+remainder is always outside the span preceding $v_j$, yet its
+mean squared length is at most $(a_i+a_j)/4<a_j$. Here the
+cross term has mean zero. If the coefficient on $v_j$ was
+integral, primitivity of $v_i$ suffices.
+\end{proof}
+
+Put $\rv v=vv^t$. The rational linear map
+\[
+ e_G:\Sym_n(\Q)\longrightarrow\R,\qquad X\longmapsto
+ \tr(GX)
+\]
+is injective. The rows $\rv{v_i}$ and $\rv{v_i+v_j}$ span
+its domain. Thus the measured numbers through $3Y$ span its
+$d$-dimensional image over $\Q$. Agreement with $H$ through
+that bound makes $e_H$ injective with the very same image.
+Consequently
+\[
+        T=e_H^{-1}e_G:\Sym_n(\Q)\longrightarrow\Sym_n(\Q)
+\]
+is a linear isomorphism. It matches the rank-one matrices of
+every measured vector in both directions. Write
+$T(\rv{v_i})=\rv{w_i}$. No two $w_i$ are proportional.
+
+\op{The issue}
+The identities for $v_i+v_j$ and $v_i-v_j$ give a scaled
+orthogonal matrix in the two coordinates. We must still show it
+gives the correct lattice pair.
+\pg
+\section{Resolving the signs}\label{sign}
+
+Write $T(\rv{v_i\pm v_j})=\rv{x_\pm}$. Then
+\[
+ \rv{x_+}+\rv{x_-}=2(\rv{w_i}+\rv{w_j}).
+\]
+Both $x_\pm$ lie in the plane of $w_i,w_j$. In that ordered
+basis their two coordinate columns form a matrix $X$ with
+$XX^t=2I_2$. Each column has squared coordinate norm two.
+This statement concerns the coefficients in this basis,
+irrespective of its metric.
+
+Thus $T$ maps the three-dimensional space of symmetric
+tensors on $v_i,v_j$ onto the corresponding space on
+$w_i,w_j$. In these two bases it preserves the usual matrix
+trace. This follows by testing the two axes and their sum.
+At least one of $w_i\pm w_j$ has $H$-square at most
+$a_i+a_j\le2Y$. Its row has preimage $\rv{u}$ for an
+integer $u$ in the plane of $v_i,v_j$. By Lemma~\ref{saturated}
+its coordinates are integers. Their squares sum to two by
+trace preservation. Hence $u=\pm v_i\pm v_j$.
+The other row follows by subtraction. In particular
+\[
+ T(v_iv_j^t+v_jv_i^t)
+   =\eta_{ij}(w_iw_j^t+w_jw_i^t),\qquad \eta_{ij}\in\{1,-1\}.
+\]
+
+Since these tensors and the diagonal ones span the image,
+the $w_i$ are a basis over $\Q$. On every three axes some
+signed sum has square at most $3Y$, by averaging signs.
+Its image is rank one with diagonal entries one on the
+three positions in the $w$ basis. Multiplying its three
+off-diagonal entries gives
+$\eta_{ij}\eta_{jk}\eta_{ki}=1$.
+Changing the signs of $w_i$ now makes every $\eta_{ij}=1$.
+
+We have proved that $T(X)=UXU^t$ with $Uv_i=w_i$ and
+$G=U^tHU$. Place both lattices in the $H$ space. They agree
+on every observed vector, since equality of rank-one matrices
+fixes the vector up to sign. Both contain the span over $\Z$
+of the $w_i$. It remains to identify their extra cosets.
+\pg
+\section{Recovering the extra cosets}\label{cosets}
+
+Write $A,B$ for the two finite subgroups of
+$(\R/\Z)^n$ obtained by reducing coordinates modulo the $w_i$.
+For $x\in A\setminus B$ round independently as in
+Lemma~\ref{saturated}. Every rounded remainder belongs to
+the first lattice only. With $t_i\in[0,1)$ its fractional
+coordinates, some remainder has square at most
+\[
+              \sum_i t_i(1-t_i)a_i\le nY/4 .
+\]
+This proves the first cutoff. The same bound applies in the
+other direction. At equal volume $|A|=|B|$ and we can save
+one coordinate.
+
+\begin{lemma}\label{index}
+If $A\ne B$ have equal size, some point in their symmetric
+difference has a representative of square at most
+$\max\{3,(n-1)/4\}Y$.
+\end{lemma}
+\begin{proof}
+An exclusive point with a zero coordinate suffices. Otherwise
+let $K=A\cap B$ and $a=[A:K]=[B:K]>1$. For coordinate $i$
+the kernels of projection in $A$ and $B$ equal the kernel in
+$K$. If $K$ projects to $k_i$ points, each larger group
+projects to $ak_i$ points. These images are the unique circle
+groups of their orders. A uniform point in $A\setminus K$
+therefore projects uniformly onto the $ak_i$ grid with the
+$k_i$ grid removed. Its mean $t_i(1-t_i)$ is
+\[
+        \frac16\left(1+\frac{1}{a k_i^2}\right),
+\]
+by subtracting the sums $(N-1/N)/6$ for the two grids.
+If $a\ge3$ the mean total is at most $2n/9$. This is at most
+$3$ for $n\le 13$ and at most $(n-1)/4$ for $n\ge9$.
+
+Suppose $a=2$. At least two $k_i$ must be even. Indeed the
+subgroups of elements of power-of-two order in $A$ and $B$
+agree on all coordinates with odd $k_i$ in the following
+sense. Any element of such order outside $K$ has entry
+$1/2$ on every one of those coordinates. These elements
+exist in both groups by taking odd multiples.
+\pg
+If all $k_i$ were odd, taking one such element from each
+larger group would give the same element outside $K$.
+If just $k_j$ were even, the power-of-two part of $K$ would
+be supported on $j$ alone, with image the entire power-of-two
+part of the $k_j$ grid. The two chosen elements would differ
+by an element of that subgroup, again impossible. This proves
+the assertion.
+
+On an even $k_i$ coordinate the mean distance to the nearest
+integer among the odd multiples of $1/(2k_i)$ is exactly
+$1/4$. Some point of $A\setminus K$ therefore has the sum of
+these distances on two such coordinates at most $1/2$.
+Round both deterministically to their nearest integers.
+By the triangle inequality their combined remainder has square
+at most $Y/4$. Round the other $n-2$ coordinates independently
+with mean zero error. Their cross terms, including those
+with the two fixed coordinates, average to zero. This gives
+$(n-1)Y/4$ as required.
+\end{proof}
+
+\section{Sharpness from a late coset}\label{late}
+
+In coordinates with $G$ arbitrarily close to the identity,
+compare $\Z^n$ and its extension by
+$(1,\ldots,1)/2$. The new coset has minimum square tending to
+$n/4$ as $G\to I$. For $n\ge12$, $Y$ tends to one.
+The volumes differ. This proves sharpness of the large
+factor with unknown volume.
+
+For equal volume compare two extensions of index two. Choose
+two distinct supports of size $n-1$, using $1/2$ on the
+support and zero elsewhere. For $n\ge13$ their extra cosets
+have minima tending to $(n-1)/4$, and $Y$ again tends to one.
+Take $G$ with independent entries. Equality of squares of two
+rational vectors then implies equality up to sign. The first
+extra square on either side is therefore absent from the other.
+Independence holds also in a basis of either extension.
+This proves sharpness in the second large-dimension range.
+\pg
+\section{Sharpness from a triangle}\label{small}
+
+Close to the identity, changing the sign of a single nonzero
+off-diagonal entry preserves the spectra on vectors with one
+or two unit coordinates and all others zero. Every remaining
+nonzero vector has square at least $3-o(1)$. Use independent
+entries and $n\ge3$. For a related ternary example with equal
+axis lengths see Lin~\cite[Section~5]{Lin}. The only possible isometries preserve
+the distinct axis lengths and act by signs. Reversing just
+the $12$ entry changes the product of signs on a triangle.
+This proves the factor three with unknown volume.
+
+For equal volume and $n\ge4$, arrange the matrix as
+\[
+    G=\begin{pmatrix}
+         a & p & r^t\\ p & b & s^t\\ r & s & C
+       \end{pmatrix}
+       \qquad\text{with}\qquad r^t C^{-1}s=0 .
+\]
+The determinant is even in $p$ by the Schur complement.
+There are independent examples arbitrarily close to $I$.
+To see this, use all entries except $s_1$ as free parameters,
+writing
+\[
+       s_1=-\sum_{j>1}\frac{(C^{-1}r)_j}{(C^{-1}r)_1}s_j .
+\]
+Choose an open set with $C$ near $I$, $r$ small and nonzero,
+and the ratios bounded. Take the remaining $s_j$ small.
+No rational linear relation holds identically, since the
+coefficient of $s_2$ in this formula varies with $r$.
+Algebraically independent choices of the free parameters
+therefore work. This proves Theorem~\ref{cut}.
+
+\op{Two dimensions}
+Let the successive squares be $a\le b=Y$. The first gives
+the shortest line. Remove its multiples to find $b$. These
+vectors give a basis by Lemma~\ref{saturated}. If their
+inner product has absolute value $p\le a/2$, the next
+off-line entry is $a+b-2p\le2Y$. A coefficient of magnitude
+at least two on the second vector costs at least
+$4(b-p^2/a)\ge3b$. Known determinant $ab-p^2$ already
+gives $p$ at $Y$. Both factors are sharp near the identity.
+With no volume, vary $p$ keeping $a,b$ fixed. At fixed
+determinant keep $a$ fixed and vary $b$ by varying $p$.
+Independent targets are available in both cases.
+\pg
+\section{Three dimensions at fixed volume}\label{three}
+
+\begin{thm}\label{eight}
+In dimension three the least universal factor with known
+volume and independent entries is $8/3$, among flat tori
+of dimension three.
+\end{thm}
+
+\op{The obstruction}
+Use the body-centred lattice
+$\Z^3+\Z(1,1,1)^t/2$. In the coordinate frame take diagonal
+entries $m_1,m_2,m_3$ close to $4/3$ and small off-diagonal
+entries $p=G_{23}, q=G_{13}, r=G_{12}$. Cycle the diagonal
+to $(m_2,m_3,m_1)$ while leaving the off-diagonal entries
+in place. The two determinants agree exactly when
+\[
+ (m_1-m_2)p^2+(m_2-m_3)q^2+(m_3-m_1)r^2=0 .
+\]
+Choose $p,q,r$ with distinct absolute values, and solve for
+$m_3$. We can take all six entries linearly independent over
+$\Q$. Indeed the coefficient of $m_1$ in the solution is
+nonconstant in the three small variables. Choose these and
+$m_1,m_2$ algebraically independently in a small open region
+where $m_3$ stays close to $4/3$.
+
+The four sign pairs of half sums have the same squares on
+both sides, near one. The three axes have the same list of
+squares near $4/3$. Every other square is at least $8/3-o(1)$,
+and $Y$ tends to one. An isometry must permute the axes up
+to signs, which cannot cycle the distinct diagonals and fix
+the three distinct absolute inner products.
+
+\op{Preparations for the upper bound}
+Scale both forms by the same factor to make $Y=1$. Write
+$v_1,v_2,v_3$ for the successive vectors of Section~\ref{short}.
+They form a lattice basis. Indeed any fractional coefficient
+at the last vector contradicts its minimality by rounding all
+three coefficients, with mean square at most $3/4$. Otherwise
+use Lemma~\ref{saturated}. Call an edge $ij$ \emph{complete}
+when both $v_i\pm v_j$ are observed. Every edge has at least
+its shorter choice. These choices and the axes suffice to
+construct $T$ as in Section~\ref{short}. Every complete edge
+gives the signed cross tensor of Section~\ref{sign}, since the
+inverse step on that edge only requires the shorter rival choice.
+\pg
+\subsection*{A determinant estimate}
+
+In increasing order of the three squares, write them as
+$a,b,c$. Then
+\[
+                  \det G\ \ge\ abc/2 .
+\]
+For clarity, take the first two vectors with inner product
+$-u$ where $0\le u\le a/2$. The plane is tiled by triangles
+of squared sides $a,b,a+b-2u$. Every point of such a
+triangle is within the circumradius of some vertex. Indeed
+the barycentric mean of the squared distances to the vertices
+is the radius squared minus the squared distance to the centre.
+The projection of the third vector has the origin as a nearest
+lattice point, so its squared norm is at most
+$ab(a+b-2u)/(4(ab-u^2))$. Thus
+\[
+ \frac{\det G}{abc}\ \ge\
+     1-\frac{u^2}{ab}-\frac{a+b-2u}{4c}\ \ge\ \frac12 .
+\]
+Check the last concave expression at $0$ and $a/2$.
+This inequality is symmetric in the three square lengths.
+
+Whenever $w_1,w_2,w_3$ are independent they too form a lattice
+basis. Their Gram determinant is at most $abc$, and is the
+common lattice determinant times their squared index.
+An incomplete edge $ij$ has
+\[
+ a_i,a_j>5/6,\qquad |G(v_i,v_j)|>1/3,
+ \qquad \min G[v_i\pm v_j]<4/3 .
+\]
+These follow from $2|G(v_i,v_j)|\le\min(a_i,a_j)$ and
+the longer choice exceeding $8/3$.
+
+\op{Three complete edges}
+All three cross tensors are known up to signs. The $w_i$
+are independent since the image of $T$ has dimension six.
+The three squares and three absolute inner products, with
+the determinant, determine the product of the three inner
+products. Signs on the axes therefore identify the two basis
+Grams. This argument also works if an inner product vanishes.
+\pg
+\subsection*{Two complete edges}
+
+The images of the three axes and two known cross tensors
+are independent, so $w_i$ cannot lie in a plane. Name the
+common vertex 1 and choose signs so that the two cross
+tensors map without a change of sign and $u=v_2+v_3$ is
+the shorter choice. Some $u+\epsilon v_1$, $\epsilon=\pm1$,
+has square at most $4/3+1$. In the $w$ basis let the two
+observed rows of $u,u+\epsilon v_1$ map to the rows of
+$(x,y,z)$ and $(x',y',z')$.
+
+Their lower two-by-two blocks agree by linearity of $T$.
+This block is nonzero, since $T$ already maps the first
+axis row onto the first axis row. After a simultaneous
+change of sign on the second vector, $(y',z')=(y,z)$.
+The remaining entries of the difference give
+\[
+ x'^2-x^2=1,\qquad (x'-x)y=(x'-x)z=\epsilon .
+\]
+All coordinates are integral. Hence $x=0$, $y=z=\pm1$.
+The missing cross tensor is determined.
+
+\subsection*{One complete edge}
+
+Name it 12. In this order write the squares as $a,b,c$.
+Change signs to put
+\[
+ G(v_1,v_2)=r,\qquad G(v_1,v_3)=-p,\qquad G(v_2,v_3)=-q,
+ \qquad p,q>1/3 .
+\]
+Take the image of the 12 cross tensor with positive sign.
+Its plane is mapped onto the $w_1,w_2$ plane. Since
+$\rv{v_3}$ is outside that space of rows, the $w_i$ form
+a basis. The following four vectors are observed.
+\[
+ v_3,\quad v_3+v_1,\quad v_3+v_2,\quad v_3+v_1+v_2 .
+\]
+The last has square at most $3+1-2(p+q)<8/3$. The
+first three have square below $4/3$.
+\pg
+The squared height of $w_3$ above the first plane is at least
+$(abc/2)/(ab)=c/2>5/12$. Each of the first three images
+lies outside the plane and therefore has last coefficient
+$\pm1$. The alternating sum of the four rank-one matrices,
+with signs $+,-,-,+$, is the 12 cross tensor. Comparing
+bottom entries shows the fourth last coefficient is also
+$\pm1$.
+
+Choose all last coefficients positive. The mixed entries in
+the same identity show that the four images are represented by
+\[
+       w_3,\quad w_3+x,\quad w_3+y,\quad w_3+x+y
+\]
+for integral $x,y$ in the $w_1,w_2$ plane. The upper block
+now gives
+\[
+           xy^t+yx^t=w_1w_2^t+w_2w_1^t .
+\]
+Its diagonal entries in the plane basis are zero. Thus $x,y$
+are the two basis vectors in either order, up to a common
+sign which we absorb in $w_3$.
+
+The original order determines the Gram immediately.
+If they exchange places, write $\delta=(b-a)/2$. By matching
+the two squares the rival replaces $(p,q)$ with
+$(q-\delta,p+\delta)$. The diagonal and $r$ stay fixed.
+The part subtracted in the determinant is
+$F(p,q)=bp^2+aq^2-2rpq$. Direct subtraction gives
+\[
+ F(p,q)-F(q-\delta,p+\delta)
+   =(b-a)(p-q+\delta)\bigl(p+q-(a+b)/2-r\bigr).
+\]
+All three factors are nonzero by rational linear independence.
+The determinants cannot agree.
+
+\op{Why the count matters}
+Both preceding cases use only observed rank-one matrices.
+A failed longer pair test on one edge does not supply a
+missing length for free. The extra vector in the two-edge
+case and the four last-coordinate tests above are what
+replace that information.
+\pg
+\subsection*{No complete edge}
+
+All absolute inner products exceed $1/3$. If their product
+were negative, signs could make all negative. The sum would
+have square below $3-2=1$, contradicting the choice of
+the last successive vector. Make all positive.
+
+There are six rows from the three axes and the differences.
+The three vectors $f_i=v_j+v_k-v_i$, with $\{i,j,k\}=\{1,2,3\}$,
+have squares below $3+1-4/3=8/3$. The six original vectors
+are the half sums and half differences of pairs of $f_i$, up
+to signs. In particular the six rows sum to the three rows
+of the $f_i$.
+
+Let $F$ be the matrix of the three image vectors of the
+$f_i$ in a lattice basis of the rival. It has full rank, since
+the six image rows span the symmetric matrices and sum to
+$FF^t$. The sum of the three image squares is below
+$3+3(4/3)=7$. By the determinant bound and the arithmetic
+mean inequality their index $t$ satisfies
+\[
+ t^2 < (7/3)^3\,\frac{2}{(5/6)^3}<49 .
+\]
+For a pair of half sums and differences the two image rows
+add to half the sum of the corresponding two image rows
+of the $f_i$. Doubling this identity and comparing diagonal
+entries modulo two shows that each pair of columns of $F$
+is congruent modulo two. Thus $4\mid t$, forcing $t=4$.
+
+In the $F$ coordinates the two image vectors lie in the
+corresponding coordinate plane. They are orthogonal in
+coordinate space, each of squared coordinate norm $1/2$.
+Their denominators divide four. Since $x^2+y^2=8$ for
+integers forces $|x|=|y|=2$, they are the half sums and
+differences up to signs.
+
+These vectors generate an extension of index four of the
+frame lattice. On both sides they generate the full lattice. The two frame
+Grams have equal diagonals, equal absolute inner products
+and equal determinants. They coincide after axis sign
+changes, which preserve these half sums and differences as
+a set up to sign. This finishes Theorem~\ref{eight}.
+\pg
+\section{Length of the observation list}\label{length}
+
+The factor in Theorem~\ref{cut} is expressed in terms of the
+target. A bound on the number of measurements follows if the
+shortest directions have comparable lengths. We shall use it
+for a finite set of answers. A second argument gives the
+next term in the logarithm of the optimal bound.
+
+Let $P_n$ be the greatest number of initial entries on which
+two nonisometric tori can agree when the target has independent
+entries and $Y<2h$. Let $P_n^{\rm vol}$ be the same quantity
+with both tori of equal volume. We allow the empty list.
+For $n\ge3$, put
+\[
+       c_n=\max\{3,n/4\},\qquad
+       J_n=\left\lceil(1+2\sqrt{2c_n})^n/2\right\rceil .
+\]
+In each rival with the same first entry, the open balls of
+radius $\sqrt h/2$ around lattice points are disjoint.
+Packing them inside the ball of radius
+$\sqrt{2c_n h}+\sqrt h/2$ shows that every pair through
+$c_nY$ is included in the first $J_n$ entries of either
+list, even if the last observed level has higher multiplicity.
+Hence $P_n<J_n$.
+
+\begin{thm}\label{growth}
+For either volume convention, the logarithm of the largest
+possible length of finite agreement under these assumptions is
+\[
+       \frac n2(\log n-\log\log n)+O(n)\qquad(n\to\infty).
+\]
+\end{thm}
+
+For the lower bound we shall place a lattice with many points
+in one set of coordinates and use the other coordinates to
+delay the first difference (Section~\ref{delay}).
+Packing already gives the leading term in the upper bound.
+To recover the second term we will count points in the
+intersection of the two lattices (Section~\ref{intersection}).
+
+\op{Small dimensions}
+The same packing argument with $c_2=2$ works in dimension
+two. The growth result concerns a maximum over all targets
+satisfying both hypotheses. A starting list with very uneven
+successive minima calls for a different estimate.
+\pg
+\section{Lattices with the same short vectors}\label{extra}
+
+Set
+\[
+       q_n=\max\{1,\lfloor(\sqrt n/32)^n\rfloor\}.
+\]
+We need many distinct lattices in fixed coordinates. We
+will count isometry classes only after specifying the metric.
+
+\begin{lemma}\label{cyclic}
+There are at least $q_n^{\,n-1}/2$ lattices containing $\Z^n$
+with cyclic quotient of order $q_n$, such that every point
+outside $\Z^n$ has Euclidean distance greater than two from
+$\Z^n$.
+\end{lemma}
+\begin{proof}
+If $q=q_n=1$ take $\Z^n$. Otherwise $n>1024$.
+Choose $a$ uniformly in $(\Z/q\Z)^n$. For
+$0<j<q$ of additive order $r$ modulo $q$, the coordinates of
+$ja/q$ modulo one are independent uniform points of the
+$r$ grid. Let $X$ be their vector of centred representatives.
+For $s=n/16$, monotonicity on the positive half-line gives
+\[
+   {\mathbb E} e^{-s X_i^2}
+      \le \frac1r+2\int_0^\infty e^{-s x^2}\,dx
+      = \frac1r+4\sqrt{\pi/n}.
+\]
+Thus the probability of $|X|\le2$ is at most
+$[e^{1/4}(1/r+4\sqrt{\pi/n})]^n$.
+For $r<\sqrt n$ the bracket is below $0.94$, since $r\ge2$.
+There are at most $n$ such elements, by summing the orders
+as an upper bound on their counts. For $r\ge\sqrt n$ the
+bracket is below $11/\sqrt n$. The total probability of
+a failure is at most
+\[
+         n(0.94)^n+(11/32)^n<1/2 .
+\]
+In particular every successful $a$ has exact order $q$.
+The enlarged lattice is $\Z^n+\Z a/q$, and at most $q$
+generators give the same lattice.
+\end{proof}
+
+For large $n$ the logarithm of the lower bound is
+$\tfrac12n^2\log n-O(n^2)$. The index is the same
+throughout, which will preserve a volume constraint.
+\pg
+\section{How long the first difference can wait}\label{delay}
+
+Take $r=\lfloor n/\log n\rfloor$, $N=n-r$ and let $\Gamma$
+be one lattice from Lemma~\ref{cyclic} in dimension $N$.
+In the last $r$ coordinates take $z_1,z_2$ with one zero each,
+in different positions, and all other coordinates $1/2$.
+Extend $\Gamma\oplus\Z^r$ by each of $(0,z_i)$ separately.
+Use a common coordinate Gram $G$ with independent entries
+and all eigenvalues between $9/10$ and $11/10$.
+
+For large $n$ the first minimum has square at least $9/10$
+and the ordinary coordinate directions give $Y\le11/10$.
+The volumes agree. The first new square from either half
+vector is at least $(9/10)(r-1)/4$. The two full spectra
+differ, since equal squares of rational vectors under $G$
+imply equality up to sign. The independence assumption passes
+to a basis of each lattice.
+
+\op{Counting the common entries}
+Translate an $N$-dimensional cube of side
+$\sqrt{r/N}/4$ in the first $N$ coordinates. Some translate
+contains at least
+\[
+                     q_N(\sqrt{r/N}/4)^N
+\]
+points of $\Gamma$. This follows by averaging over a
+fundamental domain. Subtract one of those points. The resulting
+distinct vectors have square at most $(11/10)r/16$, strictly
+below the first new square. After deleting zero and pairing
+opposites, we have at least
+\[
+        \tfrac12\bigl(q_N(\sqrt{r/N}/4)^N-1\bigr)
+\]
+common entries. The logarithm of this bound is at least
+$\tfrac12 n\log n-\tfrac12 n\log\log n-O(n)$.
+Indeed $N\log r=n(\log n-\log\log n)+O(n)$.
+This gives the lower bound in Theorem~\ref{growth}, even
+with the volume supplied.
+
+\op{The role of the hypothesis}
+The $n$ independent short directions here are all within a
+constant factor of one another. The delay is possible even
+without letting one of these directions become very long.
+\pg
+\section{A bound on covering radii}\label{covering}
+
+Write $\mu(M)$ for the covering radius of a Euclidean lattice $M$
+in its own span. We need one estimate from the literature, both
+for the second term in Theorem~\ref{growth} and for the count
+in Sections~\ref{upper} and~\ref{ties}.
+
+\op{The estimate}
+A lattice of covolume one is \emph{stable} if every nonzero
+sublattice has covolume at least one in its span. There is an
+absolute constant $C$ such that
+\[
+                 \mu(M)\le C\sqrt k
+       \quad\text{for every stable lattice of rank }k .
+\]
+Indeed Regev and Stephens-Davidowitz~\cite[Theorem 6.7]{RS}
+bound $\mu(M)$ by $\sqrt{3k}$ times the maximal isotropic
+constant of symmetric convex bodies in dimensions up to $k$.
+Klartag and Lehec~\cite[Theorem 1.2]{KL} bound the latter by
+an absolute constant. On a symmetric isotropic body of volume
+one, the covariance is $s^2I$ and both conventions give
+$s$ for that body. We cite the preprint numbering.
+
+\op{Using the estimate at several scales}
+In a lattice $L$ choose a nonzero sublattice $M_1$ minimizing
+the root covolume $\tau_1=\operatorname{covol}(M_1)^{1/r_1}$,
+where $r_1$ is its rank. A minimum exists because at each rank
+the covolumes are norms of nonzero vectors in an exterior
+power lattice. The minimizer is primitive, since saturation
+can only lower its covolume. Project $L$ orthogonally off
+its span and repeat in the projected lattice.
+
+Write $M_i,r_i,\tau_i$ for the successive choices. Each
+$M_i/\tau_i$ is stable by minimality. The scales $\tau_i$
+are nondecreasing. A smaller next scale would lower the
+current one by adjoining lifts of the next block, since
+covolumes multiply. Let $L_j$ be the preimage in $L$ of
+the first $j$ blocks, namely the intersection with their
+combined span. Then
+\[
+ \operatorname{covol}(L_j)=\prod_{i\le j}\tau_i^{r_i},
+ \qquad \mu(L_j)^2\le C^2\sum_{i\le j}r_i\tau_i^2 .
+\]
+For the second assertion approximate the last orthogonal
+component first, subtract a lift, and repeat. The successive
+errors are orthogonal.
+\pg
+\section{The common lattice controls the delay}\label{intersection}
+
+Rescale to $h=1$. If the two complete lists through $3Y$
+differ, the common initial list has length at most
+$\exp(O(n))$ by the packing argument of Section~\ref{length}.
+We may therefore use the rational alignment of
+Section~\ref{sign}. Let $\Gamma$ be the intersection of the
+aligned lattices. It contains $n$ independent common
+directions of square at most $Y$. In their rational span
+the metric distinguishes every two vectors up to sign.
+
+Since the lattices differ, one contains a coset of $\Gamma$
+disjoint from the other. In this coset there is a vector
+of norm at most $\mu(\Gamma)$. Its square is absent on the
+other side. Thus all common initial entries come from
+$\Gamma$ and have square at most $\mu(\Gamma)^2$.
+
+\op{Counting the common points}
+The translates of the Voronoi cell of $\Gamma$ around these
+points have disjoint interiors and fit inside the ball of
+radius $2\mu(\Gamma)$. List the $n$ numbers $x_i$ given by
+the squared scales of Section~\ref{covering}, each repeated
+according to its rank. With arithmetic mean $A$ and geometric
+mean $G_0$, our count is at most
+\[
+ \frac{\operatorname{vol} B_n(2\mu(\Gamma))}
+      {\operatorname{covol}(\Gamma)}
+ \ \le\ C_1^n(A/G_0)^{n/2}.
+\]
+Here $B_n(R)$ is the Euclidean ball of radius $R$. The
+unit ball has volume at most $(2\pi e/n)^{n/2}$ by integrating
+$\exp(-n|x|^2/2)$.
+
+All $x_i$ lie in $[1/n,2]$. For the lower bound use the
+first block, whose minimum length is at least one. No
+translate of an open cube of side $1/\sqrt{r_1}$ contains
+two points, so averaging gives $\tau_1^2\ge1/r_1$. Each
+quotient has a nonzero projected common direction of square
+at most $Y<2$, giving the upper bound by minimality.
+
+For $a=nA$ and $b=\log(2n)/(2n-1)$, the chord of $\log$
+on $[1,2n]$ gives $\log(nG_0)\ge b(a-1)$. Consequently
+\[
+    A/G_0\le a e^{-b(a-1)}\le e^{b-1}/b=O(n/\log n).
+\]
+This proves the upper bound of Theorem~\ref{growth}.
+\pg
+\section{When only finitely many tori fit}\label{generic}
+
+The next question concerns all the answers to one list.
+Put $b=\binom n2$, $d=n+b$ and use $n\ge3$. Consider either
+$d$ observations alone or $d-1$ observations with the
+determinant as one more input. In both cases the data have
+$d$ coordinates. For the measured list $y=(y_1,\dots,y_m)$, impose
+\[
+            0<y_1<\cdots<y_m<2y_1 .
+\]
+
+\begin{lemma}\label{open}
+Inside any open set of data of this kind there is a
+dense open set on which the full answer set is finite and its
+members have pairwise different spectra. Their first $J_n$
+entries already separate them. The assertion also holds for
+open sets with the determinant held at any one positive value
+in the second convention.
+\end{lemma}
+\begin{proof}
+Start with algebraically independent data in the open set,
+allowing the determinant to vary when it is an input.
+Consider a solution and one representing vector for each
+entry. Their quadratic rows are independent since the $y_i$
+are. They span the underlying space as vectors, since a
+proper subspace gives rank at most $d-n$ on quadratic rows.
+
+We give details to control new answers under perturbation.
+Every measured vector $v$ is shortest in its class modulo
+twice the lattice. For any shorter $w$ in that class, the
+nonzero vectors $(v+w)/2,(v-w)/2$ have total square
+$(G[v]+G[w])/2<2y_1$, impossible. The same observation
+excludes a nonopposite equal mate in that class.
+
+In the lattice in the span of the measured vectors, of
+rank $r$ say, the measured vectors therefore lie in twice
+the closed Voronoi cell of the origin. Indeed $G[v]\le
+G[v-2z]$ for all lattice points $z$. That cell has volume one
+in lattice units by translation tiling. Choose a frame among
+the measured vectors of maximum absolute determinant $t$
+in these units. Its symmetric convex hull has volume
+$2^rt/r!$ and lies in the doubled cell. Hence $t\le r!$.
+\pg
+In the chosen frame the lattice in this span contains $\Z^r$
+with index $t$. It is contained in $t^{-1}\Z^r$ and the
+measured vectors have coordinates bounded by one by Cramer's
+rule. A pattern specifies this intermediate lattice and the
+measured vectors. There are finitely many possibilities, even
+allowing smaller ranks for nearby data. Patterns with dependent
+rows impose proper rational linear equations on $y$ and
+remain absent in a neighborhood.
+
+In a full-rank pattern with $m=d$ the matrix is uniquely
+determined. For $m=d-1$ the measured rows leave an affine
+line of matrices. The determinant in the frame is the
+prescribed determinant multiplied by $t^2$. Strict concavity
+of log determinant on the positive part allows at most two
+solutions. Each solution is regular on its line. Otherwise
+its parameter is a root of the derivative of a nonconstant
+polynomial with coefficients in $\Q(y)$, making the prescribed
+determinant algebraic over $\Q(y)$. The same independence
+argument gives rational linear independence of all entries
+in the upper triangle. Any further linear constraint would
+determine the remaining parameter over $\Q(y)$. For $m=d$
+this independence follows directly.
+
+All solutions thus have simple sign-pair lists. They are
+distinguished by the first $J_n$ entries by
+Section~\ref{length}, since $Y\le y_m<2h$.
+To see that this persists, use a fixed frame for each of the
+finitely many patterns. The diagonals stay bounded, and the
+determinants stay away from zero by disjoint packing of
+balls of radius $\sqrt{y_1}/2$ modulo the lattice. Any limit
+of solutions is again positive definite. Each fixed number
+of initial entries varies continuously, by sorting a locally
+finite set of lengths. There can be no new branch without a
+limit at the central data. At a central solution the observed
+vectors are unique up to signs and remain the measured ones
+locally. Their independent equations and, if needed, the
+regular determinant condition give just one local branch.
+Isometric copies give the same branch up to the same change
+of basis. Finite separation therefore persists.
+
+This proves the open assertion, by density of algebraically
+independent data. For fixed determinant, allow a small range
+of common rescalings first. The resulting set is open in
+all $d$ variables. Rescale the open conclusion back to the
+desired determinant, using the homogeneity of the entries
+and of determinant.
+\end{proof}
+\pg
+\section{Factorially many next entries}\label{factorial}
+
+Define $A_n=2^{b-n+1}b!$. When the determinant is known and
+only $d-1$ entries have been heard, there can be $A_n$
+different values for the next entry.
+
+\begin{thm}\label{many}
+For either input convention of Lemma~\ref{open} there are
+nonempty open sets of data with finitely many answers, all
+of different complete spectra, numbering at least
+\[
+                    A_n\max\{1,q_n^{\,n-1}/2\}.
+\]
+With prescribed volume there are at least $A_n$ distinct
+values for entry $d$ on such a set. The determinant may be
+fixed at one and the measured data may be chosen rational.
+\end{thm}
+
+\begin{proof}
+In ordinary coordinates consider $n$ distinct axis squares
+$a_i$ near $1+u$ with $u>0$ sufficiently small. Assign $b$
+distinct labels $p_l$ near two bijectively to the edges of
+the complete graph on the $n$ axes. Write $l(ij)$ for the
+label index. Use
+\[
+     G_{ii}=a_i,\qquad
+     G_{ij}=\sigma_{ij}(a_i+a_j-p_{l(ij)})/2,\qquad
+     \sigma_{ij}\in\{-1,1\}.
+\]
+Fix the signs at vertex one positive. This leaves $A_n$
+choices. Each gives a positive matrix close to the identity.
+In the case without volume these are exactly the first
+$d$ entries, in increasing order after sorting. The shorter
+choice on each edge has square $p_l$ and the other has
+square near $2+4u$. All other vectors outside the axes have
+Euclidean square at least three once these pairs are removed.
+
+For the volume constraint leave one label $w$ unobserved.
+It may go on any edge. First put all $a_i=1+u$, all
+visible $p_l=2$ and $w=2+zu$ with $1/2\le z\le3/2$.
+The determinant is
+\[
+     1+nu+\bigl[1-(1-z/2)^2\bigr]u^2+O_n(u^3).
+\]
+\pg
+Indeed the coefficient of $u^2$ sums the two-coordinate
+principal minors of $(G-I)/u$, and only the free edge
+contributes. Its endpoint values are $7/16$ and $15/16$.
+Choose a common coordinate determinant near
+$D=1+nu+3u^2/4$. All assignments admit a solution by
+continuity, still true after sufficiently small independent
+changes to the visible data. The longer choice at the free
+edge has square near $2+(4-z)u$. Thus $w$ is the very
+next entry and is strictly below twice the first entry for
+these choices. Here and above take the perturbations small
+after fixing $u$. The choices are finite for fixed $n$.
+
+\op{Why their next entries separate}
+Use variables $x_i=a_i-1$ and $h_l=p_l-2$, including the
+hidden label. In the determinant the coefficient of $x_i h_l$
+is $1/2$ if edge $l$ touches $i$ and zero otherwise. This
+recovers each edge. For three labels on a triangle the
+coefficient of their product $h_l h_j h_k$ is $-1/4$ times
+the product of edge signs. These products recover all
+signs since we fixed the star. All the determinant polynomials
+are therefore different. For generic visible data each pair
+differs by a nonzero polynomial in $w$ of degree at most two.
+Avoid the finitely many determinant values at those roots and
+at the vertices of the quadratics. The next values then stay
+distinct on an open set.
+
+\op{Adding more answers}
+Use each of the lattices of Lemma~\ref{cyclic} with every
+coordinate matrix just constructed. Every added point has
+square greater than three, taking $G$ sufficiently close
+to $I$. The determinant in a lattice basis is the coordinate
+determinant divided by $q_n^2$ for every choice. An isometry
+must fix each axis up to sign, since their squares are
+distinct and ordered. It must preserve the assigned shorter
+pair labels. Fixing the star leaves only the simultaneous
+change of sign, which fixes each enlarged lattice. The answers
+are all distinct up to isometry.
+
+Now apply Lemma~\ref{open}, including its rescaling argument.
+The conclusions survive on open sets and hence at rational
+measured values, also on the unit determinant slice.
+\end{proof}
+\pg
+\section{The nineteenth eigenvalue has 5,760 possible values}\label{example}
+
+We now give two rational lists with volume one. Each entry
+represents two positive eigenvalues, in units of $4\pi^2$.
+Divide all integers in the display by $10{,}000$.
+\[
+\begin{array}{c@{\quad}l}
+ n & \text{given list of sign pairs}\\ \midrule
+ 3 & 10001,\ 10002,\ 10003,\ 19670,\ 19671\\
+ 4 & 10001,\ 10002,\ 10003,\ 10004,\ 19725,\ 19726,\ 19727,\\
+   & \hspace{2em}19728,\ 19729
+\end{array}
+\]
+
+\begin{prop}\label{concrete}
+In dimension three the displayed data leave exactly twelve
+isometry classes, all with different sixth entries. In
+dimension four they leave exactly $5{,}760$ isometry classes,
+all with different tenth entries. In both examples every
+one of these next entries is irrational.
+\end{prop}
+
+The proof uses a small integer calculation specified below.
+We begin by ruling out any other kind of answer.
+
+\op{The first directions}
+The first $n$ vectors have squares in $[1,1.001]$.
+All other sign pairs have square at least $1.96$.
+Thus any two of the $n$ vectors have inner product at most
+$.021$ in absolute value unless their sum or difference
+represents a third one. In the absence of such a triangle
+they are independent by diagonal dominance.
+
+Suppose there is a triangle. Take two generators of it, with
+squares $a,b$ and inner product $-p$ after choosing signs.
+Then $.499\le p\le .501$ and
+$ab-p^2>.748$. The plane lattice they generate is saturated
+by rounding, since the mean square of a fractional remainder
+is at most $2(1.001)/4<1$. In the plane the three unit-scale
+directions exhaust the possibilities through $1.001$.
+Indeed diagonal dominance bounds the square below by
+$.499$ times the sum of the two squared coefficients.
+Of the two diagonals only the shorter qualifies.
+\pg
+\op{An extra direction would have arrived earlier}
+In dimension four the fourth short vector is outside that
+plane. Its absolute inner products with both generators
+are at most $.021$, since it is the only short line
+outside the plane. The three vectors generate
+a saturated sublattice. In a nonzero fractional coset round
+the coefficients independently with mean zero errors. Cross
+terms average to zero, giving expected square at most
+$3(1.001)/4<1$. The Gram determinant
+exceeds
+\[
+     .748 - (2\cdot1.001+2\cdot .501)\cdot .021^2>.746.
+\]
+In dimension three use the plane alone, with the same lower
+bound. Since the total determinant is one, a vector completing
+this primitive sublattice to a lattice basis has squared
+height below $1/.746$.
+
+Write its projection in the chosen basis of this sublattice.
+Reduce its first two coordinates in the triangle lattice.
+The squared covering radius of the plane is below
+$1.001^3/(4\cdot .748)<.336$ by the circumradius argument
+of Section~\ref{three}. For the remaining coordinate, if
+present, independently round with mean zero error. The
+squared cost is at most $.251$ in expectation, and the cross
+term averages to zero. Some completing vector therefore has
+square below
+\[
+                  1/.746+.336+.251<1.96 ,
+\]
+a contradiction. The first $n$ vectors must be independent
+and form a basis since their Gram determinant is at most
+$1.001^4<4$.
+
+\op{At most $A_n$ answers}
+All inner products now have absolute value at most $.021$.
+The Gram dominates $.937 I$. Only the two choices on each
+edge can occur in the remaining observed interval. At most
+one of those two is below two, since their mean is the sum
+of the two axis squares. We can assign the $b-1$ subsequent
+labels in at most $b!$ ways. The graph with one edge removed
+is connected. Fix signs along a spanning tree. This leaves
+at most $2^{b-n}$ choices of signs on the known edges and
+at most two roots of the determinant equation for the
+remaining inner product. This bound allows a last tie of
+unspecified size.
+\pg
+\op{Attaining the bound}
+The following integer test supplies $A_n$ different next
+values. Use all assignments of the labels, including the
+one unknown $w$, and all signs modulo the vertex signs,
+this time fixing the full star as in Theorem~\ref{many}.
+Use integer units for $a_i,p_l,w$ and put $M=10000$.
+Form the symmetric integer matrix of polynomials
+\[
+   B_{ii}=2a_i,\qquad B_{ij}=\sigma_{ij}(a_i+a_j-p_{l(ij)}),
+       \qquad F(w)=\det B-(2M)^n .
+\]
+Here $p_{b-1}$ is the last observed label. The variable occurs
+in two transposed positions.
+For each assignment compute $F(0),F(1),F(2)$ and interpolate
+$F=-A w^2+D w+C$. Check
+\[
+      A>0,\qquad F(p_{b-1})<0<F(2M).
+\]
+There is one root in this interval and it is the smaller
+root. Isolate the normalized value $w/M$ between consecutive
+multiples of $10^{-16}$ by integer square root, or bisect.
+
+\begin{center}
+\begin{tabular}{@{}crrc@{}}
+\toprule
+$n$ & assignments & disjoint intervals & range of $w/M$\\
+\midrule
+3 & 12 & 12 & $(1.986,1.988)$\\
+4 & 5,760 & 5,760 & $(1.986,1.993)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The program \texttt{choices.py} verifies these signs and
+intervals with integers. Every root gives a valid Gram
+$B/(2M)$ by the same diagonal bounds. Its first $n$ pairs
+are the axes and its next $b$ pairs are exactly the shorter
+edge choices. Distinct next entries prove nonisometry,
+and the asserted counts.
+
+\op{Interpretation}
+The four-dimensional list could already be specified by
+seventeen positive eigenvalues, since the eighteenth equals
+the seventeenth. The nineteenth eigenvalue singles out the torus
+from all $5{,}760$ answers. Without the volume we could still
+vary the missing inner product slightly.
+\pg
+\section{Why all the next entries are irrational}\label{irr}
+
+One can also obtain the counts without comparing any
+approximations to roots. This gives a second check on the
+choice of signs and proves the remaining assertion of
+Proposition~\ref{concrete}.
+
+Choose the unknown edge $hk$ first. Use one of the other
+vertices as the centre of a star. All its edges are known.
+Make them negative by changing axis signs. Now assign the
+known labels in every order and vary the remaining known
+signs. Each case will give \emph{two} answers.
+
+In the matrix $B$ of the preceding section let $C$ be the
+block on the remaining $n-2$ vertices and let $x,y$ be their
+column vectors of products with $h,k$. Write
+\[
+\begin{aligned}
+    D&=\det C, \qquad J=\operatorname{adj} C, \qquad L=x^tJy,\\
+    U&=2a_hD-x^tJx,\qquad V=2a_kD-y^tJy .
+\end{aligned}
+\]
+Here $C$ and $D$ are not the coefficients of the preceding
+section. For $t=B_{hk}$ the determinant condition becomes
+\[
+              (Dt-L)^2=UV-D(2M)^n=:R .
+\]
+It follows by taking the Schur complement of $C$. In every
+case $D,U,V>0$, $R>L^2$ and $R$ is not an integer square.
+Both roots are allowed. The next entries are
+\[
+         \frac{D(a_h+a_k)\pm L-\sqrt R}{DM}.
+\]
+Check the signs of both sides before squaring to reduce
+the tests to integer inequalities. For each root record the rational
+part and $R/(DM)^2$. This pair determines the monic minimal
+polynomial. The entries are all smaller roots, so distinct
+pairs prove distinct values.
+
+The program \texttt{roots.py} finds six cases in dimension
+three and $2{,}880$ in dimension four. It verifies the strict
+inequalities, checks that all next entries lie between
+$p_{b-1}/M$ and two, and finds no duplicate pair. The file \texttt{verify.py} compares
+both methods at every individual placement and sign choice.
+\pg
+\section{An upper bound for the number of completions}\label{upper}
+
+How large can the finite answer set be in the worst case over
+\emph{all} input lengths? For each volume convention let $N_n$
+be the supremum of the number of isolated answers, allowing
+other, nonisolated answers to coexist. The following argument
+also bounds the number of classes sharing a complete spectrum.
+
+\begin{thm}\label{limits}
+In either convention
+\[
+  \tfrac32 n^2\log n-O(n^2)
+       \ \le\ \log N_n\ \le\ \tfrac94 n^2\log n+O(n^2).
+\]
+The lower bound holds even for finite answer sets with all
+complete spectra different. An elementary argument gives
+$11/4$ in place of $9/4$ in the upper bound.
+\end{thm}
+
+The lower bound follows from Theorem~\ref{many} since
+$\log(b!)=n^2\log n-O(n^2)$. To prove the upper bound we
+recall the weighted sum argument from the author's
+\emph{Counting and stability for finite spectra of flat
+tori}~\cite{Count}. We include it here because we count the resulting integral
+matrices in a different way.
+
+\op{Only new information}
+In integral coordinates let $W$ start at zero. Record a
+shortest vector whose row $\rv v$ is outside $W$ and whose
+square is at most the last measured value $D$. Adjoin its
+row to the span $W$ and repeat, using even the unheard part
+of a tie at $D$. Stop when no row qualifies. This records
+$s\le d$ vectors. For a complete list continue to $s=d$.
+
+Given an ordered record we recover the squares one by one.
+The rows in the current span have known values by linearity.
+From the input strictly below $D$, remove all those sign
+pairs whose row lies in this span and whose value is below
+$D$. For a realized record this is a well-defined finite
+subtraction. The next recorded value is the smallest one left,
+or $D$ if none remains. For a complete list use the same
+procedure up to the first remaining entry.
+\pg
+\op{One matrix per record}
+Keep only $s$ and the integral matrix
+\[
+      S=\sum_{i=1}^s(s+1-i)\rv{v_i}
+       =\sum_{k=1}^s\sum_{i=1}^k\rv{v_i}.
+\]
+For a fixed form each prefix of the greedy tuple minimizes cost
+among independent tuples of that length. Indeed the number
+of chosen rows up to each threshold, truncated at the prefix
+size, is the rank of all rows up to that threshold truncated
+at the same size. If a different independent $s$-tuple gives
+the same $S$, the sum of all its prefix costs is unchanged.
+Every prefix cost must therefore be minimal, so each vector
+could have been chosen greedily in that order. Fix one record
+and align $S$ by unimodular congruence at each solution.
+The fixed record is greedy there too. It has $s$ independent
+rows, so it spans all rows through the cutoff, including ties.
+
+\opq{How many answers per matrix?}
+The common record gives common linear measurements. Locally
+every positive matrix satisfying those equations alone has
+the same measured list, because all rows through $D$ are
+in the final span. A gap above $D$ and a uniform relative
+bound on changes of squares preserve this fact. Integral
+isometry orbits are locally finite by bounding the columns.
+Thus isolation forces $s=d$ without volume. With volume
+there are at most two isolated points per record. On an
+affine line use strict concavity of log determinant. In
+higher dimension regular levels have positive dimension
+and the only possible critical point is the unique maximum.
+
+Also $S$ is positive definite at an isolated answer.
+If the recorded vectors did not span, a nonconstant
+volume-preserving shear fixing their span pointwise would
+preserve the recorded equations. Here $n\ge2$ and a nonempty
+list gives at least one recorded vector.
+
+\op{A small determinant}
+Each recorded $v$ minimizes its parity. Otherwise a shorter
+mate $w$ would give
+\[
+        \rv v = 2\rv{(v+w)/2}+2\rv{(v-w)/2}-\rv w ,
+\]
+with every row on the right strictly shorter, including
+the possible zero row. Thus every $n$-column minor of the
+record is at most $n!$ in absolute value by Lemma~\ref{open}'s convex hull argument.
+\pg
+\subsection*{Using the metric to bound the determinant}
+Write $T=d(d+1)/2$. Cauchy--Binet bounds $\det S$ by $(n!)^2$
+times the sum of products of $n$ distinct weights. This sum is
+at most $T^n/n!$, since $\sum_{i=1}^s(s+1-i)\le T$. Hence
+\[
+                  \det S\le n! T^n=n^{5n}\exp(O(n)).
+\]
+This elementary estimate suffices for the upper coefficient
+$11/4$. To save another factor $n^n$ up to exponential terms,
+use the metric of the solution before forgetting it.
+
+Let $G=B^tB$ and let $L=B\Z^n$ be the physical frequency
+lattice. For each recorded $v$ the point $Bv/2$ is in the
+closed Voronoi cell of zero. In fact
+$|Bv|\le |B(v-2w)|$ for every $w\in\Z^n$.
+Use Section~\ref{covering} for $L$. Orthogonal projection
+of $Bv/2$ onto the span of $L_j$ leaves zero a nearest point
+among all points of $L_j$. With $\pi_i$ denoting projection
+onto the span of the $i$th block,
+\[
+        \sum_{i\le j}|\pi_i Bv|^2\le 4\mu(L_j)^2
+                  \le4C^2\sum_{i\le j}r_i\tau_i^2 .
+\]
+Multiply the $j$th inequality by
+$\tau_j^{-2}-\tau_{j+1}^{-2}$, using just $\tau_j^{-2}$ at
+the last block. These weights are nonnegative. Adding gives
+\[
+    |Jv|^2\le4C^2 n,\qquad
+    Jv=\bigoplus_i \tau_i^{-1}\pi_i Bv .
+\]
+Rescaling these orthogonal components cancels the covolume
+of $L$, so $|\det J|=1$. We obtain
+\[
+ \det S = \det(JSJ^t)
+ \le \left(\frac{\tr(JSJ^t)}{n}\right)^n
+ \le (4C^2 T)^n=n^{4n}\exp(O(n)).
+\]
+Only the determinant bound is needed from now on. We will
+even count matrices for which there is no spectral record.
+\pg
+\section{Counting integral forms}\label{count}
+
+Let $A(n,U)$ count positive definite symmetric integral
+matrices with determinant at most $U\ge1$, up to unimodular
+congruence. We count one choice of lifts for each class.
+The leading Gram determinant bounds the number of choices
+for the next column.
+
+\op{Choosing a flag}
+Take a shortest vector and project orthogonally off it.
+Repeat in each successive projection and lift. A shortest
+vector is primitive, so at every step the preceding columns
+extend to a basis. Write $S_i$ for their Gram matrix after
+$i$ steps, $\Delta_i=\det S_i$ and $\Delta_0=1$.
+The projected lattice before step $i$ has rank $q=n-i+1$
+and squared covolume $\Delta_n/\Delta_{i-1}$. Its shortest
+squared length satisfies
+\[
+ h_i=\Delta_i/\Delta_{i-1}
+       \le q(U/\Delta_{i-1})^{1/q} .
+\]
+Indeed a translate of the open cube of side $\sqrt{h_i/q}$
+contains at most one point. Average over a fundamental domain.
+
+\op{Counting a lift}
+The vector of inner products with the preceding columns is
+$b\in\Z^{i-1}$. Adding an integral combination of those
+columns to the new lift changes $b$ by an arbitrary vector
+of $S_{i-1}\Z^{i-1}$. Fix representatives of the quotient.
+There are exactly $\Delta_{i-1}$ choices. Such a change does
+not affect the projected vector or the later projections.
+
+The diagonal entry equals $h_i+b^tS_{i-1}^{-1}b$, with
+the second term zero at the first step. It is an integer
+in an interval of length $q(U/\Delta_{i-1})^{1/q}$.
+Thus each preceding matrix has at most
+\[
+       \Delta_{i-1}+qU^{1/q}\Delta_{i-1}^{\,1-1/q}
+\]
+extensions to count. Integrality is useful even when the
+projected length is very small. We never replace a count
+of possible diagonal entries by the length of an interval
+without including the extra one.
+\pg
+\op{Putting the steps together}
+Let $U_0=1$ and $U_i=qU^{1/q}U_{i-1}^{1-1/q}$ for
+$q=n-i+1$. The recurrence is increasing in the preceding
+bound, so $\Delta_i\le U_i$ and
+\[
+                 A(n,U)\le\prod_{i=1}^n(U_{i-1}+U_i).
+\]
+For $1\le q\le n$ iteration gives
+\[
+   \log U_{n-q}
+      = (1-q/n)\log U
+          +q\sum_{k=q+1}^n\frac{\log k}{k-1}.
+\]
+In particular $U_i\le U n^n$, since each coefficient
+$q/(k-1)$ is at most one, and $U_n=U$.
+The ratios $R_i=U_i/U_{i-1}$ decrease, because
+\[
+        \frac{R_{i+1}}{R_i}=\frac{q-1}{q^{\,q/(q-1)}}<1
+             \qquad(q\ge2).
+\]
+Hence $\prod_i\max(1,R_i)=\max_i U_i$. Summing the logarithms
+of $U_0,\ldots,U_{n-1}$ in the reverse order and using
+$\sum_{q=1}^{k-1}q=k(k-1)/2$ proves the explicit bound
+\[
+        A(n,U)\le
+          2^n n^n U^{(n+1)/2}\prod_{k=2}^n k^{k/2}.
+\]
+In particular if $\log U=\alpha n\log n+O(n)$ for fixed
+$\alpha\ge0$, then
+\[
+       \log A(n,U)\le
+       (\alpha/2+1/4)n^2\log n+O(n^2).
+\]
+Apply this with $\alpha=5$ for the elementary estimate, or
+$\alpha=4$ using Section~\ref{covering}. The record length
+and at most two answers per record multiply the bound by
+at most $2d$. This proves Theorem~\ref{limits}.
+
+\opq{Can one count the matrices more efficiently?}
+The larger question is whether all integral matrices under
+the determinant bound can be replaced by a much smaller
+set. The next argument shows why the origin of the matrices
+matters.
+\pg
+\section{The limit of the integral count}\label{mass}
+
+For fixed $\alpha\ge0$ and $U\ge1$ with
+$\log U=\alpha n\log n+O(n)$, the integral count itself satisfies
+\[
+       \log A(n,U)
+       =(\alpha/2+1/4)n^2\log n+O(n^2).
+\]
+We give the lower bound to explain why a smaller spectral
+coefficient would require further information.
+
+\op{Starting at determinant one}
+Take $r=8\lfloor n/8\rfloor>0$. By the classical
+Minkowski--Siegel mass formula in the form recalled
+in King~\cite[Section 2]{King}, the sum over isometry classes
+of positive definite even unimodular lattices of rank $r$ is
+\[
+   \mathfrak m_r=\sum_{[L]}\frac{1}{|\Aut(L)|}
+        =\frac{|B_{r/2}|}{r}
+              \prod_{j=1}^{r/2-1}\frac{|B_{2j}|}{4j}.
+\]
+Here $B_j$ are Bernoulli numbers. Euler's formula
+$|B_{2j}|=2(2j)!\zeta(2j)/(2\pi)^{2j}$ and Stirling's estimate
+give $\log\mathfrak m_r=\tfrac14n^2\log n+O(n^2)$.
+Indeed the leading sum is $\sum_{j<r/2}2j\log j$.
+
+Adjoin $\Z^{n-r}$ orthogonally to each $L$. Its span is
+recognized by the vectors of square one. Thus the resulting
+lattices are still distinct, and the sum of reciprocal group
+orders is $\mathfrak m_r/(2^{n-r}(n-r)!)$.
+
+\op{Increasing the determinant}
+Put $m=\lfloor\sqrt U\rfloor$. In a basis of each enlarged
+lattice take kernels of maps onto $\Z/m\Z$ sending the first
+basis vector to $1$. This gives $m^{n-1}$ distinct sublattices
+$K$ of determinant $m^2$. Each orbit meets this set in at
+most the order of the ambient automorphism group. Division
+by that order gives a lower bound on marked classes.
+
+Forgetting the ambient lattice loses a factor at most $m^2$.
+Indeed any such extension of a fixed $K$ gives a cyclic
+subgroup of $K^*/K$ of order $m$, and the subgroup recovers
+the extension by taking its inverse image. There are at most
+$|K^*/K|=m^2$ generators to choose from. Thus
+$A(n,U)\ge m^{n-3}\mathfrak m_r/(2^{n-r}(n-r)!)$,
+which proves the claim.
+\pg
+\section{A saving when lengths repeat}\label{ties}
+
+Suppose a finite input has $l$ distinct values. Write $j$
+for the smaller of $l$ and $d$. In both volume conventions
+the number of isolated answers is at most
+\[
+    \exp\!\left(\frac54 n^2\log n+
+                  \frac12 n^2\log j+O(n^2)\right).
+\]
+In particular the upper coefficient drops to $5/4$ for a
+bounded number of distinct lengths.
+
+\op{One weight for each tied block}
+In an ordered record mark the ends $k_1<\cdots<k_c=s$ of the
+blocks of equal cost. There are fewer than $2^{d+1}$ possible
+lists of ends. Even if only part of the last tie has been
+measured, $c\le j$. Use the shorter sum
+\[
+            S'=\sum_{a=1}^c\sum_{i=1}^{k_a}\rv{v_i}.
+\]
+A second record with these ends and the same matrix is
+greedy at the first solution too. Indeed each of its marked
+prefixes has minimum total cost by the sum argument of
+Section~\ref{upper}. In a minimum-cost independent set of
+a prescribed size the sorted costs must agree term by term
+with the greedy ones. Each is at least the corresponding
+greedy cost by the rank test, and the sums agree.
+
+Subtract successive prefix multisets. Every row of a block
+has the same cost, so even the original order works. Fix one
+record as before. At every solution in this class its $s$ rows
+span the rows through the last value, even at a partial tie.
+The total weight in $S'$ is at most $dj$. Use this in place
+of $T$ in the metric determinant bound and apply
+Section~\ref{count} to get the estimate.
+
+\op{A single shell}
+A form is perfect when its shortest vectors supply $d$
+independent rows. Scale the minimum to one and let $S'$
+be the sum of any $d$ such independent rows. Two forms
+with the same $S'$ agree on those rows, since $d$ costs of
+at least one have sum $\tr(GS')=d$. This works whether or
+not the list of $d$ ones isolates the form. By the open
+cube argument $\det G\ge n^{-n}$. Hence
+$\det S'\le(d/n)^n/\det G\le d^n$, giving the same $5/4$
+for perfect forms up to similarity.
+\pg
+\section{Scope and sources}\label{scope}
+
+\op{A finite cutoff for independent entries}
+For the classical inverse problem see Wolpert~\cite{W} and
+the survey of Nilsson, Rowlett and Rydell~\cite{NRR}.
+Independence is imposed only on the target. It excludes
+integral matrices in dimension greater than one.
+
+In dimension three the unrestricted factors are $7/2$ and
+$3$ in the two volume conventions~\cite{Sharp}. Here
+independence brings them down to $3$ and $8/3$. Both
+comparisons use the target's last successive minimum squared
+and include the entire final shell.
+
+\op{Agreement can have many meanings}
+The two rational inputs in Section~\ref{example} need no
+independence assumption on any answer. For the open sets
+in Theorem~\ref{many} we first work at generic data and
+then justify the passage to a neighborhood. A rational
+\emph{input list} need not have only rational completions.
+The lower bound on their number does not give large families
+with a common infinite spectrum. The examples have been
+chosen so that later measurements distinguish every answer.
+
+\op{Perfect forms}
+For the one-shell case see van Woerden~\cite{vW} for the
+upper order and Moshchevitin~\cite{Mos} for a lower bound
+with coefficient $1/2$. The latter constructs extensions of
+$A_n$ of prime index. Lemma~\ref{cyclic} works instead with
+coordinate lattices and allows composite indices.
+
+\op{What remains}
+The constants $3/2$ and $9/4$ in Theorem~\ref{limits} leave
+a gap. Section~\ref{mass} shows that the larger constant
+is sharp for the auxiliary integral count. Which matrices
+actually encode a greedy record for the given data? The
+complete spectrum may constrain them still further.
+
+\opq{Which inputs are needed?}
+Packing alone gives the leading term in Theorem~\ref{growth}.
+Section~\ref{covering} gives its second term and improves
+the upper coefficient in Theorem~\ref{limits} from $11/4$ to
+$9/4$. It also enters the first bound in Section~\ref{ties}.
+The single-shell argument there is elementary. Only
+Section~\ref{mass} uses the mass formula.
+
+\op{Reproducibility and disclosure}
+The archive includes the source text and two integer
+checks for the table in Section~\ref{example}. The other
+results have proofs independent of computation. The author used
+AI assistance in research, proof development, programming,
+writing and testing. Review was internal and AI-assisted.
+There is no independent human referee report.
+\pg
+\begingroup\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Sharp}
+bigjokker.
+\emph{Sharp length cutoffs for ternary lattices}.
+Version 1.0.0 (2026). \doi{10.5281/zenodo.25620599}.
+
+\bibitem{Count}
+bigjokker.
+\emph{Counting and stability for finite spectra of flat tori}.
+Version 1.0.0 (2026). \doi{10.5281/zenodo.25666948}.
+
+\bibitem{King}
+O. D. King.
+\emph{A mass formula for unimodular lattices with no roots}.
+Mathematics of Computation \textbf{72} (2003), 839--863.
+\doi{10.1090/S0025-5718-02-01455-2}.
+
+\bibitem{KL}
+B. Klartag and J. Lehec.
+\emph{Affirmative resolution of Bourgain's slicing problem
+using Guan's bound}.
+Geometric and Functional Analysis \textbf{35} (2025),
+1147--1168. \doi{10.1007/s00039-025-00718-w}.
+Preprint \href{https://arxiv.org/abs/2412.15044v1}{arXiv:2412.15044v1}.
+
+\bibitem{Lin}
+C. Lin.
+\emph{Finite Truncated Lattice-Length Data on Three-Dimensional
+Flat Tori}. \href{https://hexagonmath.org/2610.00559v1}{Hexagon 2610.00559v1}
+(2026), Sections 5--6.
+
+\bibitem{Mos}
+N. Moshchevitin.
+\emph{On the number of perfect positive definite quadratic forms}.
+Preprint (2026), \href{https://arxiv.org/abs/2607.04239}{arXiv:2607.04239}.
+
+\bibitem{NRR}
+E. Nilsson, J. Rowlett and F. Rydell.
+\emph{The isospectral problem for flat tori from three perspectives}.
+Bulletin of the American Mathematical Society \textbf{60}
+(2023), 39--83. \doi{10.1090/bull/1770}.
+
+\bibitem{RS}
+O. Regev and N. Stephens-Davidowitz.
+\emph{A reverse Minkowski theorem}.
+Annals of Mathematics \textbf{199} (2024), 1--49.
+\doi{10.4007/annals.2024.199.1.1}.
+Preprint \href{https://arxiv.org/abs/1611.05979v6}{arXiv:1611.05979v6}.
+
+\bibitem{vW}
+W. P. J. van Woerden.
+\emph{An upper bound on the number of perfect quadratic forms}.
+Advances in Mathematics \textbf{365} (2020), 107031.
+\doi{10.1016/j.aim.2020.107031}.
+
+\bibitem{W}
+S. Wolpert.
+\emph{The eigenvalue spectrum as moduli for flat tori}.
+Transactions of the American Mathematical Society
+\textbf{244} (1978), 313--321.
+\doi{10.1090/S0002-9947-1978-0514879-9}.
+\end{thebibliography}
+\endgroup
+
+\op{Working through the example}
+The verification guide gives commands, expected output and
+one complete three-dimensional assignment. The program
+\texttt{choices.py} exports all the isolating intervals.
+The program \texttt{roots.py} computes each missing inner
+product directly. The comparison in \texttt{verify.py} first
+puts the two answers into the same choice of axis signs.
+\end{document}

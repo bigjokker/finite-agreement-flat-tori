@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Please cite the paper title, author and version. The two exact verifiers accompany the paper."
+title: "Finite agreement of spectra of flat tori"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+date-released: 2026-12-26
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "The paper gives sharp spectral cutoffs for flat tori with rationally independent Gram entries. It bounds the possible length of finite agreement and the number of isolated completions. At volume one a specified list of eighteen positive eigenvalues has exactly 5,760 four-dimensional solutions with different nineteenth eigenvalues. Two integer calculations and a comparison for each assignment accompany the proof. AI systems assisted with the research, writing, programming and internal review. There is no independent human referee report."
+keywords:
+  - "flat tori"
+  - "inverse spectral geometry"
+  - "quadratic forms"
+  - "successive minima"
+  - "finite spectra"
+preferred-citation:
+  type: unpublished
+  title: "Finite agreement of spectra of flat tori"
+  authors:
+    - name: "bigjokker"
+  year: 2026
+  version: "1.0.0"
