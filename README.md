@@ -1,5 +1,7 @@
 # Finite agreement of spectra of flat tori
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25695769.svg)](https://doi.org/10.5281/zenodo.25695769)
+
 **bigjokker · Version 1.0.0 · 26 December 2026**
 
 [Read the paper](paper.pdf) · [Check the examples](VERIFY.md) · [Scope and related work](SOURCES.md) · [TeX source](paper.tex) · [Licenses](LICENSE.md)
